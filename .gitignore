@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+**/.venv/
+**/venv/
+
+# Runtime / local data
+*.db
+*.sqlite
+*.log
+uvicorn.*.log
+reports/*.tmp
+.env
+.env.*
+!.env.example
+
+# Secrets / keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.ppk
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Packet Tracer autosave / temp
+*.tmp
+*.bak

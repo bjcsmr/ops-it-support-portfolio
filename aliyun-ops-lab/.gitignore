@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+
+# Runtime data
+*.db
+*.sqlite
+reports/*.tmp
+
+# OS/IDE
+.DS_Store
+.vscode/
+.idea/

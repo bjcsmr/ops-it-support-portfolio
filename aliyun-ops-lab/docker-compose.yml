@@ -1,0 +1,41 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ops-nginx
+    ports: ["8080:80"]
+    volumes: ["./nginx/index.html:/usr/share/nginx/html/index.html:ro"]
+    restart: unless-stopped
+  mysql:
+    image: mysql:8.0
+    container_name: ops-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ops_lab_123456
+      MYSQL_DATABASE: ops_lab
+    ports: ["3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    container_name: ops-redis
+    ports: ["6379:6379"]
+    restart: unless-stopped
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: ops-node-exporter
+    ports: ["9100:9100"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ops-prometheus
+    ports: ["9090:9090"]
+    volumes: ["./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:latest
+    container_name: ops-grafana
+    ports: ["3000:3000"]
+    volumes: ["grafana_data:/var/lib/grafana"]
+    restart: unless-stopped
+volumes:
+  mysql_data:
+  grafana_data:

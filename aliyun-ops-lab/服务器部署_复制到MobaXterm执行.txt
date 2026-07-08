@@ -1,0 +1,16 @@
+# 你已经把 aliyun-ops-lab 上传到服务器后，复制下面命令执行：
+
+cd ~/aliyun-ops-lab || cd /root/aliyun-ops-lab
+bash scripts/deploy_remote.sh
+
+# 检查服务：
+docker compose ps
+ss -tulnp | grep -E '8080|3000|9090|9100|3306|6379'
+curl -I http://127.0.0.1:8080
+
+# 常见排查：
+docker logs ops-nginx --tail=50
+docker logs ops-mysql --tail=50
+df -h
+free -h
+top
